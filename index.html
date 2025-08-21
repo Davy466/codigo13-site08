@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Guard - Monitoramento de Qualidade da Água</title>
+    <meta name="description" content="Sistema automatizado de análise de qualidade da água usando sensores avançados e tecnologia ESP32.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Estilos específicos da página inicial */
+        .hero {
+            padding: var(--spacing-2xl) var(--spacing-lg);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-3xl);
+            font-weight: 300;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .hero h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: var(--spacing-2xl);
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+            flex-wrap: wrap;
+        }
+
+        /* Formas geométricas decorativas */
+        .geometric-shapes {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 400px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape-1 {
+            width: 120px;
+            height: 80px;
+            top: 20px;
+            right: 100px;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            background: rgba(255, 255, 255, 0.15);
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 100px;
+            height: 60px;
+            top: 50px;
+            right: 200px;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            background: rgba(255, 255, 255, 0.1);
+            animation-delay: 1s;
+        }
+
+        .shape-3 {
+            width: 200px;
+            height: 120px;
+            bottom: 100px;
+            right: 50px;
+            clip-path: polygon(0 100%, 25% 0, 50% 100%, 75% 0, 100% 100%);
+            background: rgba(255, 255, 255, 0.2);
+            animation-delay: 2s;
+        }
+
+        .shape-4 {
+            width: 150px;
+            height: 90px;
+            bottom: 150px;
+            right: 150px;
+            clip-path: polygon(0 100%, 33% 0, 66% 100%, 100% 0);
+            background: rgba(255, 255, 255, 0.12);
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Seção de recursos */
+        .recursos {
+            padding: var(--spacing-2xl);
+        }
+
+        .recursos-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .recursos-header h3 {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .recursos-header p {
+            color: var(--color-text-light);
+            font-size: var(--font-size-lg);
+        }
+
+        .recursos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .recurso-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recurso-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .recurso-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .recurso-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--border-radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+            margin: 0 auto var(--spacing-lg);
+            color: var(--color-white);
+        }
+
+        .recurso-card h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .recurso-card p {
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* Seção "Como funciona" */
+        .como-funciona {
+            background: var(--color-background);
+            padding: var(--spacing-2xl);
+        }
+
+        .como-funciona-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .como-funciona-header h3 {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .como-funciona-header p {
+            color: var(--color-text-light);
+            font-size: var(--font-size-lg);
+        }
+
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .passo {
+            text-align: center;
+            position: relative;
+        }
+
+        .passo-numero {
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--border-radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: var(--font-size-lg);
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        .passo h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .passo p {
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--gradient-primary);
+            padding: var(--spacing-2xl);
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .cta-section h3 {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-section p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                text-align: center;
+            }
+
+            .hero h1, .hero h2 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .geometric-shapes {
+                display: none;
+            }
+
+            .recursos-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .passos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">BG</div>
+                    <span class="logo-text">Bio-Guard</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link active">Home</a>
+                    <a href="sensores.html" class="nav-link">Sensores</a>
+                    <a href="projeto.html" class="nav-link">Projeto</a>
+                    <a href="contato.html" class="nav-link">Contato</a>
+                    <a href="sensores.html" class="nav-btn">Conectar</a>
+                </nav>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content slide-in-up">
+                <h1>Monitoramento inteligente?</h1>
+                <h2>Água limpa em tempo real.</h2>
+                <p>Sistema automatizado de análise de qualidade da água usando sensores avançados e tecnologia ESP32 com biossensor de E. coli modificada.</p>
+                
+                <div class="hero-buttons">
+                    <a href="sensores.html" class="btn btn-secondary btn-lg">
+                        <span>📊</span> Ver Sensores
+                    </a>
+                    <a href="projeto.html" class="btn btn-secondary btn-lg">
+                        <span>📖</span> Sobre o Projeto
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formas geométricas decorativas -->
+            <div class="geometric-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Seção de Recursos -->
+        <section class="recursos">
+            <div class="recursos-header slide-in-up delay-1">
+                <h3>Recursos Principais</h3>
+                <p>Tecnologia avançada para monitoramento preciso da qualidade da água</p>
+            </div>
+            
+            <div class="recursos-grid">
+                <div class="recurso-card slide-in-up delay-2">
+                    <div class="recurso-icon">🔬</div>
+                    <h4>Biossensor Inovador</h4>
+                    <p>Utiliza cepa de E. coli geneticamente modificada para detectar poluentes químicos específicos na água.</p>
+                </div>
+                
+                <div class="recurso-card slide-in-up delay-3">
+                    <div class="recurso-icon">📡</div>
+                    <h4>Conectividade BLE</h4>
+                    <p>Transmissão de dados em tempo real via Bluetooth Low Energy para interface web responsiva.</p>
+                </div>
+                
+                <div class="recurso-card slide-in-up delay-4">
+                    <div class="recurso-icon">📊</div>
+                    <h4>Análise Inteligente</h4>
+                    <p>Classificação automática dos níveis de contaminação com interpretação detalhada dos resultados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Como Funciona -->
+        <section class="como-funciona">
+            <div class="como-funciona-header slide-in-up">
+                <h3>Como Funciona</h3>
+                <p>Processo simples e eficiente para monitoramento contínuo</p>
+            </div>
+            
+            <div class="passos">
+                <div class="passo slide-in-up delay-1">
+                    <div class="passo-numero">1</div>
+                    <h4>Coleta de Dados</h4>
+                    <p>Sensores RGB, LDR e biossensor coletam informações sobre cor, turbidez e contaminação química da água.</p>
+                </div>
+                
+                <div class="passo slide-in-up delay-2">
+                    <div class="passo-numero">2</div>
+                    <h4>Processamento</h4>
+                    <p>ESP32 processa os dados dos sensores e classifica o nível de contaminação em tempo real.</p>
+                </div>
+                
+                <div class="passo slide-in-up delay-3">
+                    <div class="passo-numero">3</div>
+                    <h4>Transmissão</h4>
+                    <p>Dados são enviados via Bluetooth BLE para a interface web do Bio-Guard.</p>
+                </div>
+                
+                <div class="passo slide-in-up delay-4">
+                    <div class="passo-numero">4</div>
+                    <h4>Visualização</h4>
+                    <p>Interface web exibe os resultados com gráficos interativos e interpretação detalhada.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h3>Pronto para Monitorar?</h3>
+            <p>Conecte-se ao seu dispositivo Bio-Guard e comece a monitorar a qualidade da água agora mesmo.</p>
+            <a href="sensores.html" class="btn btn-secondary btn-lg">
+                <span>🚀</span> Começar Agora
+            </a>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bio-Guard. Desenvolvido pela CEEFMTI João XXIII - 2° MSI-02. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
+

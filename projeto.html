@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Guard - Sobre o Projeto</title>
+    <meta name="description" content="Detalhes técnicos e conceituais do projeto Bio-Guard, sistema de monitoramento de qualidade da água.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Estilos específicos da página do projeto */
+        .content-section {
+            padding: var(--spacing-2xl);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .content-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .section-content {
+            font-size: var(--font-size-md);
+            line-height: 1.8;
+            color: var(--color-text-light);
+        }
+
+        .section-content p {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section-content ul {
+            margin: var(--spacing-lg) 0 var(--spacing-lg) var(--spacing-lg);
+        }
+
+        .section-content li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+            border-left: 4px solid var(--color-primary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            margin: var(--spacing-lg) 0;
+            font-style: italic;
+            color: #1976D2;
+        }
+
+        /* Tech Specs Grid */
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .tech-card {
+            background: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-md);
+            padding: var(--spacing-lg);
+            transition: all var(--transition-normal);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tech-card h4 {
+            color: var(--color-primary);
+            font-size: var(--font-size-md);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .tech-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        /* Materials List */
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .material-item {
+            background: var(--color-background);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border-left: 3px solid var(--color-primary);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Steps List */
+        .steps-list {
+            counter-reset: step-counter;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .step-item {
+            counter-increment: step-counter;
+            background: var(--color-background);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+            border-radius: var(--border-radius-md);
+            border-left: 4px solid var(--color-primary);
+            position: relative;
+        }
+
+        .step-item::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: -15px;
+            top: 15px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            width: 30px;
+            height: 30px;
+            border-radius: var(--border-radius-circle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: var(--font-size-sm);
+        }
+
+        .step-item h5 {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Applications Grid */
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .application-card {
+            background: linear-gradient(135deg, var(--color-background) 0%, #e9ecef 100%);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-normal);
+        }
+
+        .application-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .application-card h5 {
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .application-card p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-white);
+            padding: var(--spacing-xl);
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+            font-size: var(--font-size-lg);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Back Button */
+        .back-section {
+            background: var(--color-background);
+            padding: var(--spacing-xl);
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--spacing-lg);
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .tab {
+            padding: var(--spacing-md) var(--spacing-lg);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            border-bottom-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .content-section {
+                padding: var(--spacing-lg);
+            }
+
+            .tech-specs,
+            .materials-grid,
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: var(--font-size-lg);
+            }
+
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">BG</div>
+                    <span class="logo-text">Bio-Guard</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="sensores.html" class="nav-link">Sensores</a>
+                    <a href="projeto.html" class="nav-link active">Projeto</a>
+                    <a href="contato.html" class="nav-link">Contato</a>
+                    <a href="sensores.html" class="nav-btn">Conectar</a>
+                </nav>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>Sobre o Projeto</h1>
+        <p>Sistema inovador para monitoramento de qualidade da água</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Tabs Navigation -->
+        <div class="tabs">
+            <div class="tab active" data-tab="introducao">Introdução</div>
+            <div class="tab" data-tab="tecnologia">Tecnologia</div>
+            <div class="tab" data-tab="construcao">Construção</div>
+            <div class="tab" data-tab="aplicacoes">Aplicações</div>
+        </div>
+
+        <!-- Introdução -->
+        <section class="content-section tab-content active" id="introducao">
+            <h2 class="section-title">
+                <span>🌊</span>
+                Introdução e Justificativa
+            </h2>
+            <div class="section-content">
+                <p>
+                    O Bio-Guard é um sistema portátil e inovador desenvolvido para monitorar a qualidade da água em tempo real, unindo biotecnologia e eletrônica aplicada. Nossa solução integra sensores físicos (RGB, LDR e óptico) conectados a um microcontrolador ESP32, além de utilizar uma cepa de Escherichia coli geneticamente modificada como biossensor, capaz de reagir a poluentes presentes na água.
+                </p>
+                
+                <p>
+                    A escolha deste projeto surge da crescente preocupação com a poluição hídrica no Brasil e da necessidade urgente de soluções tecnológicas e biológicas acessíveis para o monitoramento ambiental. A água limpa é um recurso essencial para a saúde humana, agricultura sustentável e preservação dos ecossistemas.
+                </p>
+                
+                <div class="highlight-box">
+                    <strong>Dados de apoio:</strong> Segundo a ONU, 40% da população mundial enfrenta escassez de água potável, e no Brasil, rios urbanos apresentam níveis críticos de poluição, tornando projetos como o Bio-Guard fundamentais para um futuro sustentável.
+                </div>
+                
+                <p>
+                    O diferencial do Bio-Guard está na combinação de tecnologias tradicionais de sensoriamento com a biotecnologia avançada, criando um sistema mais preciso e capaz de detectar contaminantes que sensores convencionais não conseguiriam identificar. Além disso, a interface web permite o monitoramento remoto e em tempo real, facilitando a tomada de decisões rápidas em caso de contaminação.
+                </p>
+            </div>
+        </section>
+
+        <!-- Funcionamento Tecnológico -->
+        <section class="content-section tab-content" id="tecnologia">
+            <h2 class="section-title">
+                <span>⚙️</span>
+                Funcionamento Tecnológico
+            </h2>
+            <div class="section-content">
+                <p>O sistema Bio-Guard opera através da integração de sensores físicos e de um biossensor biológico, processando os dados coletados e transmitindo-os via Bluetooth Low Energy (BLE) para uma interface web:</p>
+                
+                <div class="tech-specs">
+                    <div class="tech-card">
+                        <h4><span>🎨</span> Sensor RGB (TCS34725)</h4>
+                        <p>Identifica variações na coloração da água, onde mudanças intensas de tonalidade podem indicar contaminação. O componente vermelho é especialmente sensível a certos tipos de poluentes.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4><span>💡</span> Sensor LDR</h4>
+                        <p>Mede a intensidade de luz, permitindo a análise da turbidez da água. Quanto menor a luminosidade detectada, maior a turbidez, indicando possível presença de partículas suspensas.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4><span>🔬</span> Sensor Óptico</h4>
+                        <p>Detecta partículas suspensas e variações de transparência, ampliando a precisão do monitoramento e complementando as informações do sensor LDR.</p>
+                    </div>
+                    <div class="tech-card">
+                        <h4><span>🧫</span> Biossensor com E. coli</h4>
+                        <p>A bactéria E. coli foi modificada para reagir a determinados poluentes químicos. Sua resposta biológica (mudança de cor ou emissão de sinal luminoso) pode ser captada pelos sensores ópticos e interpretada pelo sistema.</p>
+                    </div>
+                </div>
+                
+                <p>
+                    O ESP32 atua como o cérebro do sistema, coletando dados dos sensores e transmitindo as informações 
+                    via Bluetooth diretamente para o site do Bio-Guard. A interface web exibe os dados em tempo real, 
+                    permitindo monitoramento instantâneo e contínuo da qualidade da água.
+                </p>
+                
+                <div class="highlight-box">
+                    <strong>Pinagem dos sensores:</strong><br>
+                    • Sensor RGB TCS34725: SDA (pino 21), SCL (pino 22), VCC (3V3), GND<br>
+                    • Sensor LDR: VCC (3V3), GND, DO (pino 34 analógico)
+                </div>
+                
+                <p>
+                    O algoritmo de classificação analisa os dados coletados e determina o nível de contaminação da água em três categorias:
+                </p>
+                
+                <ul>
+                    <li><strong>Baixa (0-235):</strong> Água com qualidade adequada para consumo, sem sinais significativos de contaminação.</li>
+                    <li><strong>Média (236-330):</strong> Água com sinais de contaminação moderada, requerendo monitoramento mais frequente.</li>
+                    <li><strong>Alta (331-5000):</strong> Água com contaminação crítica, não recomendada para consumo sem tratamento adequado.</li>
+                </ul>
+                
+                <p>
+                    A comunicação BLE permite a transmissão eficiente de dados com baixo consumo de energia, ideal para aplicações de IoT como o Bio-Guard. O formato de dados transmitido ("Nivel,Luz,ValorR") é simples e eficiente, facilitando o processamento na interface web.
+                </p>
+            </div>
+        </section>
+
+        <!-- Construção e Materiais -->
+        <section class="content-section tab-content" id="construcao">
+            <h2 class="section-title">
+                <span>🔧</span>
+                Construção e Materiais
+            </h2>
+            <div class="section-content">
+                <p>O desenvolvimento do Bio-Guard envolveu a seleção criteriosa de componentes e uma metodologia estruturada de montagem, garantindo um sistema robusto e confiável para o monitoramento da qualidade da água.</p>
+                
+                <h4 style="color: var(--color-primary); margin: var(--spacing-lg) 0 var(--spacing-md) 0;">Materiais utilizados:</h4>
+                <div class="materials-grid">
+                    <div class="material-item">ESP32 (com Bluetooth integrado)</div>
+                    <div class="material-item">Sensor RGB TCS34725</div>
+                    <div class="material-item">Sensor LDR</div>
+                    <div class="material-item">Sensor óptico</div>
+                    <div class="material-item">Protoboard e fios jumper</div>
+                    <div class="material-item">LEDs indicadores</div>
+                    <div class="material-item">Resistores</div>
+                    <div class="material-item">Fonte de alimentação USB</div>
+                    <div class="material-item">Bateria recarregável</div>
+                    <div class="material-item">Cepa modificada de E. coli</div>
+                </div>
+                
+                <h4 style="color: var(--color-primary); margin: var(--spacing-lg) 0 var(--spacing-md) 0;">Etapas de construção:</h4>
+                <div class="steps-list">
+                    <div class="step-item">
+                        <h5>Preparação do Hardware</h5>
+                        <p>Montagem do circuito na protoboard, conectando o ESP32 aos sensores RGB, LDR e óptico conforme o esquema de pinagem. Instalação dos LEDs indicadores para feedback visual do status do sistema.</p>
+                    </div>
+                    <div class="step-item">
+                        <h5>Programação do ESP32</h5>
+                        <p>Desenvolvimento e upload do firmware para o ESP32, implementando a leitura dos sensores, processamento dos dados, classificação da contaminação e comunicação BLE.</p>
+                    </div>
+                    <div class="step-item">
+                        <h5>Preparação do Biossensor</h5>
+                        <p>Cultivo da cepa modificada de E. coli em laboratório e preparação para integração com o sistema de sensores físicos, garantindo a viabilidade e eficácia do biossensor.</p>
+                    </div>
+                    <div class="step-item">
+                        <h5>Desenvolvimento da Interface Web</h5>
+                        <p>Criação do site Bio-Guard com HTML, CSS e JavaScript, implementando a comunicação BLE, visualização dos dados em tempo real e interpretação dos resultados.</p>
+                    </div>
+                    <div class="step-item">
+                        <h5>Calibração e Testes</h5>
+                        <p>Calibração dos sensores com amostras de água de diferentes níveis de contaminação, ajuste dos parâmetros de classificação e testes de campo para validação do sistema.</p>
+                    </div>
+                </div>
+                
+                <p>
+                    A construção do Bio-Guard foi realizada com foco na portabilidade, eficiência energética e precisão na detecção de contaminantes. O sistema foi projetado para ser facilmente replicável e adaptável a diferentes contextos de monitoramento da qualidade da água.
+                </p>
+            </div>
+        </section>
+
+        <!-- Aplicações e Impacto -->
+        <section class="content-section tab-content" id="aplicacoes">
+            <h2 class="section-title">
+                <span>🌍</span>
+                Aplicações e Impacto
+            </h2>
+            <div class="section-content">
+                <p>
+                    O Bio-Guard foi desenvolvido com uma visão ampla de aplicações, podendo ser utilizado em diversos contextos onde o monitoramento da qualidade da água é essencial. Seu impacto potencial abrange desde o uso doméstico até aplicações em grande escala.
+                </p>
+                
+                <div class="applications-grid">
+                    <div class="application-card">
+                        <h5><span>🏠</span> Uso Doméstico</h5>
+                        <p>Monitoramento da qualidade da água em residências, especialmente em áreas com histórico de contaminação ou abastecimento irregular, permitindo que famílias verifiquem a segurança da água que consomem.</p>
+                    </div>
+                    <div class="application-card">
+                        <h5><span>🌱</span> Agricultura</h5>
+                        <p>Verificação da qualidade da água utilizada para irrigação, evitando o uso de água contaminada que poderia afetar as plantações e, consequentemente, a saúde dos consumidores.</p>
+                    </div>
+                    <div class="application-card">
+                        <h5><span>🏭</span> Indústria</h5>
+                        <p>Monitoramento de efluentes industriais antes do descarte em corpos d'água, auxiliando no cumprimento de normas ambientais e na redução do impacto ambiental.</p>
+                    </div>
+                    <div class="application-card">
+                        <h5><span>🏫</span> Educação</h5>
+                        <p>Ferramenta didática para escolas e universidades, permitindo que estudantes aprendam sobre qualidade da água, biotecnologia e eletrônica aplicada de forma prática e interativa.</p>
+                    </div>
+                    <div class="application-card">
+                        <h5><span>🏙️</span> Gestão Pública</h5>
+                        <p>Auxílio a órgãos públicos no monitoramento de rios, lagos e reservatórios, fornecendo dados em tempo real para tomada de decisões e alertas à população.</p>
+                    </div>
+                    <div class="application-card">
+                        <h5><span>🔬</span> Pesquisa Científica</h5>
+                        <p>Coleta de dados para estudos sobre poluição hídrica, impacto ambiental e desenvolvimento de novas tecnologias para tratamento de água.</p>
+                    </div>
+                </div>
+                
+                <p>
+                    O impacto social e ambiental do Bio-Guard está diretamente ligado à democratização do acesso à informação sobre qualidade da água. Ao tornar o monitoramento mais acessível e compreensível, o projeto contribui para a conscientização ambiental e para a proteção da saúde pública.
+                </p>
+                
+                <div class="quote-box">
+                    "A água é a força motriz de toda a natureza. Protegê-la é garantir o futuro da vida em nosso planeta."
+                </div>
+                
+                <p>
+                    O Bio-Guard representa não apenas uma solução tecnológica, mas um passo importante na direção de um futuro onde o monitoramento ambiental seja acessível a todos, contribuindo para a preservação dos recursos hídricos e para a saúde das comunidades.
+                </p>
+            </div>
+        </section>
+
+        <!-- Back Button -->
+        <div class="back-section">
+            <a href="sensores.html" class="btn btn-primary">
+                <span>📊</span> Ver Sensores em Tempo Real
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bio-Guard. Desenvolvido pela CEEFMTI João XXIII - 2° MSI-02. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Script para as tabs
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

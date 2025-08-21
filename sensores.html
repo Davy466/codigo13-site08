@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Guard - Monitoramento de Sensores</title>
+    <meta name="description" content="Monitoramento em tempo real da qualidade da água usando sensores conectados ao ESP32 via Bluetooth.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/sensores.css">
+    <!-- Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <div class="logo-icon">BG</div>
+                    <span class="logo-text">Bio-Guard</span>
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="sensores.html" class="nav-link active">Sensores</a>
+                    <a href="projeto.html" class="nav-link">Projeto</a>
+                    <a href="contato.html" class="nav-link">Contato</a>
+                </nav>
+                <button class="menu-toggle">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <h1>Monitoramento de Sensores</h1>
+        <p>Dados em tempo real do sistema Bio-Guard</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Informações de Conexão -->
+        <div class="connection-info">
+            <h3>📋 Como conectar ao Bio-Guard (Modo BLE):</h3>
+            <div class="connection-steps">
+                <div class="step"><span class="step-number">1.</span> Ligue o ESP32. Não é necessário parear antes.</div>
+                <div class="step"><span class="step-number">2.</span> Clique no botão "Conectar ao Bio-Guard".</div>
+                <div class="step"><span class="step-number">3.</span> Selecione "Bio-Guard" na janela que aparecer.</div>
+                <div class="step"><span class="step-number">4.</span> Aguarde a conexão e o início dos dados.</div>
+            </div>
+            <div class="note"><strong>Nota:</strong> Use Chrome ou Edge em um computador ou Android. No Windows 11, certifique-se de que a Localização está ativada nas configurações do sistema.</div>
+        </div>
+
+        <!-- Grid de Sensores -->
+        <div class="sensors-grid">
+            <!-- Sensor de Contaminação -->
+            <div class="sensor-card slide-in-up">
+                <h4 class="sensor-title">Nível de Contaminação</h4>
+                <div class="thermometer-container">
+                    <div class="thermometer">
+                        <div class="thermometer-fill level-baixa" id="thermometerFill"></div>
+                        <div class="thermometer-bulb level-baixa" id="thermometerBulb"></div>
+                        <div class="thermometer-scale">
+                            <div class="scale-mark"><div class="scale-line"></div>Alta</div>
+                            <div class="scale-mark"><div class="scale-line"></div>Média</div>
+                            <div class="scale-mark"><div class="scale-line"></div>Baixa</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sensor-data" id="rgbData">
+                    <div><strong>Contaminação:</strong> --</div>
+                    <div><small>(Valor Vermelho: --)</small></div>
+                </div>
+                <div class="status disconnected" id="rgbStatus">Desconectado</div>
+            </div>
+
+            <!-- Sensor de Luminosidade -->
+            <div class="sensor-card slide-in-up delay-1">
+                <h4 class="sensor-title">Sensor de Luminosidade</h4>
+                <div class="ldr-display" id="ldrValue">--%</div>
+                <div class="ldr-label">Intensidade de Luz</div>
+                <div class="sensor-data">
+                    <div>Medição da intensidade luminosa para análise de turbidez da água.</div>
+                </div>
+                <div class="status disconnected" id="ldrStatus">Desconectado</div>
+            </div>
+        </div>
+
+        <!-- Seção de Interpretação dos Dados -->
+        <div class="interpretation-section slide-in-up delay-2">
+            <h3 class="interpretation-title">
+                <span>🔍</span>
+                <span>Interpretação dos Dados dos Sensores</span>
+            </h3>
+            <div class="interpretation-box" id="interpretationBox">
+                <div class="interpretation-text" id="interpretationText">
+                    <span class="status-indicator status-bom"></span>
+                    Aguardando dados dos sensores para análise...
+                </div>
+                <div class="interpretation-details" id="interpretationDetails">
+                    Conecte-se ao dispositivo Bio-Guard para receber informações detalhadas sobre a qualidade da água.
+                </div>
+                <div class="interpretation-recommendations" id="interpretationRecommendations">
+                    Recomendações aparecerão aqui após a conexão.
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Gráficos -->
+        <div class="charts-section slide-in-up delay-3">
+            <div class="charts-header">
+                <h3>Histórico de Dados</h3>
+                <p>Visualização gráfica dos últimos valores registrados</p>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h4 class="chart-title">Nível de Contaminação (RGB)</h4>
+                    <canvas id="rgbChart" class="chart-canvas"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h4 class="chart-title">Luminosidade (%)</h4>
+                    <canvas id="luzChart" class="chart-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console de Dados -->
+        <div class="console slide-in-up delay-4">
+            <div class="console-header"><span>📡</span><span>Dados Recebidos do ESP32:</span></div>
+            <div id="dataConsole">Aguardando conexão...</div>
+        </div>
+
+        <!-- Seção de Controles -->
+        <div class="controls-section">
+            <button class="control-btn" id="demoBtn">
+                <span>🎮</span> Modo Demo
+            </button>
+            <button class="control-btn" id="exportBtn">
+                <span>📊</span> Exportar Dados
+            </button>
+            <button class="control-btn" id="clearBtn">
+                <span>🗑️</span> Limpar Dados
+            </button>
+        </div>
+
+        <!-- Seção de Conexão -->
+        <div class="connection-section">
+            <button class="connect-btn" id="connectBtn">
+                <span>📡</span> Conectar ao Bio-Guard via Bluetooth
+            </button>
+            <div class="status disconnected" id="connectionStatus">Desconectado - Clique para conectar</div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Bio-Guard. Desenvolvido pela CEEFMTI João XXIII - 2° MSI-02. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/ble.js"></script>
+    <script src="assets/js/sensors.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script>
+        // Script principal da página de sensores
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elementos da UI
+            const connectBtn = document.getElementById('connectBtn');
+            const connectionStatus = document.getElementById('connectionStatus');
+            const dataConsole = document.getElementById('dataConsole');
+            const thermometerFill = document.getElementById('thermometerFill');
+            const thermometerBulb = document.getElementById('thermometerBulb');
+            const rgbData = document.getElementById('rgbData');
+            const rgbStatus = document.getElementById('rgbStatus');
+            const ldrValue = document.getElementById('ldrValue');
+            const ldrStatus = document.getElementById('ldrStatus');
+            const interpretationText = document.getElementById('interpretationText');
+            const interpretationDetails = document.getElementById('interpretationDetails');
+            const interpretationRecommendations = document.getElementById('interpretationRecommendations');
+            const demoBtn = document.getElementById('demoBtn');
+            const exportBtn = document.getElementById('exportBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            
+            // Variáveis de estado
+            let demoMode = false;
+            let demoIntervalId = null;
+            
+            // Inicializa o módulo BLE
+            const bioGuardBLE = new BioGuardBLE({
+                logConsole: dataConsole,
+                onConnected: handleConnected,
+                onDisconnected: handleDisconnected,
+                onData: handleData,
+                onError: handleError
+            });
+            
+            // Inicializa o módulo de sensores
+            const bioGuardSensors = new BioGuardSensors({
+                onDataProcessed: updateUI
+            });
+            
+            // Inicializa o módulo de gráficos
+            const bioGuardCharts = new BioGuardCharts();
+            
+            // Função para lidar com a conexão
+            function handleConnected() {
+                // Atualiza a UI
+                connectBtn.textContent = '📡 Desconectar';
+                connectBtn.classList.add('connected');
+                connectionStatus.textContent = 'Conectado ao Bio-Guard';
+                connectionStatus.className = 'status connected';
+                
+                // Desativa o modo demo se estiver ativo
+                if (demoMode) {
+                    toggleDemoMode();
+                }
+                
+                // Exibe notificação
+                exibirNotificacao('Conectado ao Bio-Guard com sucesso!', 'success');
+            }
+            
+            // Função para lidar com a desconexão
+            function handleDisconnected() {
+                // Atualiza a UI
+                connectBtn.textContent = '📡 Conectar ao Bio-Guard via Bluetooth';
+                connectBtn.classList.remove('connected');
+                connectionStatus.textContent = 'Desconectado - Clique para conectar';
+                connectionStatus.className = 'status disconnected';
+                
+                // Reseta a UI dos sensores
+                resetUI();
+                
+                // Exibe notificação
+                exibirNotificacao('Desconectado do Bio-Guard', 'warning');
+            }
+            
+            // Função para lidar com os dados recebidos
+            function handleData(dataString) {
+                // Processa os dados
+                bioGuardSensors.processarDados(dataString);
+            }
+            
+            // Função para lidar com erros
+            function handleError(error) {
+                // Exibe notificação de erro
+                exibirNotificacao(`Erro: ${error.message}`, 'error');
+            }
+            
+            // Função para atualizar a UI com os dados processados
+            function updateUI(dados) {
+                const { nivelContaminacao, valorRGB, porcentagemLuz, interpretacao, corNivel } = dados;
+                
+                // Atualiza o termômetro
+                updateThermometer(nivelContaminacao, valorRGB);
+                
+                // Atualiza o sensor LDR
+                updateLDR(porcentagemLuz);
+                
+                // Atualiza a interpretação
+                updateInterpretation(interpretacao);
+                
+                // Atualiza os gráficos
+                bioGuardCharts.atualizarGraficos(dados);
+            }
+            
+            // Função para atualizar o termômetro
+            function updateThermometer(nivel, valorRGB) {
+                // Atualiza os dados exibidos
+                rgbData.innerHTML = `
+                    <div><strong>Contaminação:</strong> ${nivel}</div>
+                    <div><small>(Valor Vermelho: ${valorRGB})</small></div>
+                `;
+                
+                // Remove classes anteriores e adiciona a nova
+                thermometerFill.className = 'thermometer-fill';
+                thermometerBulb.className = 'thermometer-bulb';
+                
+                let fillHeight, levelClass;
+                
+                if (nivel === "Baixa") {
+                    fillHeight = "30%";
+                    levelClass = "level-baixa";
+                } else if (nivel === "Média") {
+                    fillHeight = "65%";
+                    levelClass = "level-media";
+                } else if (nivel === "Alta") {
+                    fillHeight = "95%";
+                    levelClass = "level-alta";
+                } else {
+                    fillHeight = "10%";
+                    levelClass = "level-baixa"; // Default
+                }
+                
+                thermometerFill.style.height = fillHeight;
+                thermometerFill.classList.add(levelClass);
+                thermometerBulb.classList.add(levelClass);
+                
+                // Atualiza o status
+                rgbStatus.textContent = 'Ativo';
+                rgbStatus.className = 'status connected';
+            }
+            
+            // Função para atualizar o sensor LDR
+            function updateLDR(porcentagem) {
+                ldrValue.textContent = `${porcentagem}%`;
+                
+                // Ajusta a cor com base na porcentagem
+                if (porcentagem < 30) {
+                    ldrValue.style.color = '#1565C0'; // Azul escuro para baixa luminosidade
+                } else if (porcentagem < 70) {
+                    ldrValue.style.color = '#FF9800'; // Laranja para média luminosidade
+                } else {
+                    ldrValue.style.color = '#FFC107'; // Amarelo para alta luminosidade
+                }
+                
+                // Atualiza o status
+                ldrStatus.textContent = 'Ativo';
+                ldrStatus.className = 'status connected';
+            }
+            
+            // Função para atualizar a interpretação
+            function updateInterpretation(interpretacao) {
+                const { statusClass, statusText, detalhes, recomendacoes } = interpretacao;
+                
+                interpretationText.innerHTML = `<span class="status-indicator ${statusClass}"></span>${statusText}`;
+                interpretationDetails.textContent = detalhes;
+                interpretationRecommendations.textContent = recomendacoes;
+            }
+            
+            // Função para resetar a UI
+            function resetUI() {
+                // Reset RGB sensor
+                rgbData.innerHTML = `
+                    <div><strong>Contaminação:</strong> --</div>
+                    <div><small>(Valor Vermelho: --)</small></div>
+                `;
+                thermometerFill.style.height = "30%";
+                thermometerFill.className = 'thermometer-fill level-baixa';
+                thermometerBulb.className = 'thermometer-bulb level-baixa';
+                rgbStatus.textContent = 'Desconectado';
+                rgbStatus.className = 'status disconnected';
+                
+                // Reset LDR sensor
+                ldrValue.textContent = '--%';
+                ldrValue.style.color = '#FF9800';
+                ldrStatus.textContent = 'Desconectado';
+                ldrStatus.className = 'status disconnected';
+                
+                // Reset interpretation
+                interpretationText.innerHTML = '<span class="status-indicator status-bom"></span>Aguardando dados dos sensores para análise...';
+                interpretationDetails.textContent = 'Conecte-se ao dispositivo Bio-Guard para receber informações detalhadas sobre a qualidade da água.';
+                interpretationRecommendations.textContent = 'Recomendações aparecerão aqui após a conexão.';
+            }
+            
+            // Função para alternar o modo de demonstração
+            function toggleDemoMode() {
+                demoMode = !demoMode;
+                
+                if (demoMode) {
+                    // Inicia o modo demo
+                    demoBtn.textContent = '🛑 Parar Demo';
+                    demoBtn.classList.add('connected');
+                    
+                    // Desconecta se estiver conectado
+                    if (bioGuardBLE.isDeviceConnected()) {
+                        bioGuardBLE.disconnect();
+                    }
+                    
+                    // Inicia a geração de dados simulados
+                    demoIntervalId = bioGuardSensors.iniciarModoDemo();
+                    
+                    // Exibe notificação
+                    exibirNotificacao('Modo de demonstração ativado', 'info');
+                } else {
+                    // Para o modo demo
+                    demoBtn.textContent = '🎮 Modo Demo';
+                    demoBtn.classList.remove('connected');
+                    
+                    // Para a geração de dados simulados
+                    bioGuardSensors.pararModoDemo(demoIntervalId);
+                    demoIntervalId = null;
+                    
+                    // Reseta a UI
+                    resetUI();
+                    
+                    // Exibe notificação
+                    exibirNotificacao('Modo de demonstração desativado', 'info');
+                }
+            }
+            
+            // Event listeners
+            connectBtn.addEventListener('click', async () => {
+                if (bioGuardBLE.isDeviceConnected()) {
+                    bioGuardBLE.disconnect();
+                } else {
+                    // Atualiza o botão para indicar que está conectando
+                    connectBtn.textContent = '⏳ Conectando...';
+                    connectBtn.classList.add('connecting');
+                    connectionStatus.textContent = 'Procurando dispositivo...';
+                    connectionStatus.className = 'status connecting';
+                    
+                    // Tenta conectar
+                    await bioGuardBLE.connect();
+                    
+                    // Se falhou, restaura o botão
+                    if (!bioGuardBLE.isDeviceConnected()) {
+                        connectBtn.textContent = '📡 Conectar ao Bio-Guard via Bluetooth';
+                        connectBtn.classList.remove('connecting');
+                    }
+                }
+            });
+            
+            demoBtn.addEventListener('click', toggleDemoMode);
+            
+            exportBtn.addEventListener('click', () => {
+                bioGuardCharts.downloadDadosCSV();
+                exibirNotificacao('Dados exportados com sucesso!', 'success');
+            });
+            
+            clearBtn.addEventListener('click', () => {
+                bioGuardSensors.limparHistorico();
+                bioGuardCharts.limparGraficos();
+                dataConsole.innerHTML = 'Console limpo. Aguardando novos dados...';
+                exibirNotificacao('Dados limpos com sucesso!', 'info');
+            });
+            
+            // Verifica suporte ao BLE
+            if (!verificarSuporteBLE()) {
+                connectBtn.disabled = true;
+                connectBtn.textContent = '❌ Bluetooth não suportado';
+                exibirNotificacao('Este navegador não suporta Web Bluetooth API. Use Chrome ou Edge.', 'error');
+            }
+            
+            // Verifica ambiente seguro
+            if (!verificarAmbienteSeguro()) {
+                exibirNotificacao('O Web Bluetooth API requer HTTPS ou localhost para funcionar corretamente.', 'warning');
+            }
+            
+            // Dicas específicas para Windows 11
+            if (detectarWindows11()) {
+                exibirNotificacao('Detectado Windows 11. Certifique-se de que a Localização está ativada nas configurações do Windows.', 'info', 8000);
+            }
+        });
+    </script>
+</body>
+</html>
+

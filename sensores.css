@@ -1,0 +1,601 @@
+/*
+ * Bio-Guard - Sistema de Monitoramento de Qualidade da Água
+ * Estilos CSS para a Página de Sensores
+ * Versão: 3.0
+ */
+
+/* ===== INFORMAÇÕES DE CONEXÃO ===== */
+.connection-info {
+  background: var(--color-background);
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.connection-info h3 {
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.connection-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.step {
+  background: var(--color-white);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  border-left: 4px solid var(--color-primary);
+  font-size: var(--font-size-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.step-number {
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-right: var(--spacing-sm);
+}
+
+.note {
+  background: #E3F2FD;
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  color: #1976D2;
+  border-left: 4px solid var(--color-primary);
+}
+
+/* ===== GRID DE SENSORES ===== */
+.sensors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+}
+
+.sensor-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xl);
+  text-align: center;
+  transition: all var(--transition-normal);
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.sensor-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sensor-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* ===== TERMÔMETRO VISUAL ===== */
+.thermometer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.thermometer {
+  width: 60px;
+  height: 200px;
+  background: var(--color-background);
+  border-radius: 30px;
+  position: relative;
+  border: 2px solid var(--color-border);
+  overflow: hidden;
+}
+
+.thermometer-fill {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  border-radius: 0 0 26px 26px;
+  transition: all 1s ease;
+  height: 30%;
+  background: var(--color-low);
+}
+
+.thermometer-bulb {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  border-radius: var(--border-radius-circle);
+  background: var(--color-low);
+  border: 2px solid var(--color-border);
+  transition: background-color 1s ease;
+}
+
+.thermometer-scale {
+  position: absolute;
+  right: -30px;
+  top: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-light);
+}
+
+.scale-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.scale-line {
+  width: 10px;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ===== DISPLAY DE LUMINOSIDADE ===== */
+.ldr-display {
+  font-size: 4rem;
+  font-weight: 700;
+  color: #FF9800;
+  margin: var(--spacing-lg) 0;
+  text-shadow: 0 2px 4px rgba(255, 152, 0, 0.2);
+  transition: color var(--transition-normal);
+}
+
+.ldr-label {
+  color: var(--color-text-light);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+}
+
+/* ===== DADOS DO SENSOR ===== */
+.sensor-data {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: var(--color-background);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.sensor-data div {
+  margin: var(--spacing-xs) 0;
+  color: var(--color-text-light);
+}
+
+.sensor-data strong {
+  color: var(--color-text);
+}
+
+/* ===== STATUS DOS SENSORES ===== */
+.status {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 20px;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  margin-top: var(--spacing-md);
+  transition: all var(--transition-normal);
+}
+
+.status.connected {
+  background: #E8F5E8;
+  color: #2E7D32;
+}
+
+.status.disconnected {
+  background: #FFEBEE;
+  color: #C62828;
+}
+
+.status.connecting {
+  background: #FFF3E0;
+  color: #F57C00;
+}
+
+/* ===== NÍVEIS DE CONTAMINAÇÃO ===== */
+.level-baixa {
+  background: var(--color-low) !important;
+}
+
+.level-media {
+  background: var(--color-medium) !important;
+}
+
+.level-alta {
+  background: var(--color-high) !important;
+}
+
+/* ===== SEÇÃO DE INTERPRETAÇÃO ===== */
+.interpretation-section {
+  background: var(--color-background);
+  padding: var(--spacing-xl);
+  margin: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--color-border);
+}
+
+.interpretation-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.interpretation-box {
+  background: var(--color-white);
+  padding: var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  border-left: 5px solid var(--color-primary);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.interpretation-text {
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.interpretation-details {
+  font-size: var(--font-size-md);
+  color: var(--color-text-light);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-sm);
+}
+
+.interpretation-recommendations {
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  font-weight: 500;
+  padding: var(--spacing-sm);
+  background: var(--color-background);
+  border-radius: var(--border-radius-sm);
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--border-radius-circle);
+  margin-right: var(--spacing-sm);
+}
+
+.status-bom {
+  background-color: var(--color-low);
+}
+
+.status-atencao {
+  background-color: var(--color-medium);
+}
+
+.status-critico {
+  background-color: var(--color-high);
+}
+
+/* ===== CONSOLE DE DADOS ===== */
+.console {
+  background: #263238;
+  color: #4CAF50;
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  margin: var(--spacing-xl);
+  font-family: 'Courier New', monospace;
+  font-size: var(--font-size-sm);
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #37474F;
+}
+
+.console-header {
+  color: #81C784;
+  margin-bottom: var(--spacing-sm);
+  font-family: var(--font-family);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.log-item {
+  margin-bottom: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  border-radius: var(--border-radius-sm);
+}
+
+.log-time {
+  color: #81C784;
+  font-weight: bold;
+}
+
+.log-info {
+  color: #4CAF50;
+}
+
+.log-erro {
+  color: #F44336;
+  background: rgba(244, 67, 54, 0.1);
+}
+
+.log-aviso {
+  color: #FF9800;
+  background: rgba(255, 152, 0, 0.1);
+}
+
+.log-sucesso {
+  color: #4CAF50;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+/* ===== SEÇÃO DE CONEXÃO ===== */
+.connection-section {
+  background: var(--color-background);
+  padding: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.connect-btn {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: var(--spacing-md) var(--spacing-xl);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  margin-bottom: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.connect-btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.connect-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.connect-btn.connecting {
+  background: var(--color-accent);
+}
+
+.connect-btn.connected {
+  background: var(--color-low);
+}
+
+/* ===== SEÇÃO DE GRÁFICOS ===== */
+.charts-section {
+  padding: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
+}
+
+.charts-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.charts-header h3 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.charts-header p {
+  color: var(--color-text-light);
+  font-size: var(--font-size-md);
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.chart-container {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.chart-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+}
+
+.chart-canvas {
+  height: 250px;
+  width: 100%;
+}
+
+/* ===== CONTROLES ===== */
+.controls-section {
+  background: var(--color-background);
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.control-btn {
+  background: var(--color-white);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.control-btn:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* ===== NOTIFICAÇÕES ===== */
+.notificacao-container {
+  position: fixed;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  z-index: 1000;
+  max-width: 400px;
+}
+
+.notificacao {
+  background: var(--color-white);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-lg);
+  margin-bottom: var(--spacing-sm);
+  overflow: hidden;
+  animation: slideInRight 0.3s ease-out;
+  border-left: 4px solid var(--color-primary);
+}
+
+.notificacao-success {
+  border-left-color: var(--color-low);
+}
+
+.notificacao-warning {
+  border-left-color: var(--color-medium);
+}
+
+.notificacao-error {
+  border-left-color: var(--color-high);
+}
+
+.notificacao-info {
+  border-left-color: var(--color-primary);
+}
+
+.notificacao-conteudo {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md);
+  gap: var(--spacing-sm);
+}
+
+.notificacao-icone {
+  font-size: var(--font-size-lg);
+  font-weight: bold;
+}
+
+.notificacao-mensagem {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.notificacao-fechar {
+  background: transparent;
+  border: none;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-light);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  margin-right: var(--spacing-xs);
+}
+
+.notificacao-fechar:hover {
+  color: var(--color-text);
+}
+
+.notificacao-fechando {
+  animation: slideOutRight 0.3s ease-in forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sensors-grid {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-md);
+  }
+  
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .connection-steps {
+    grid-template-columns: 1fr;
+  }
+  
+  .controls-section {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .notificacao-container {
+    left: var(--spacing-sm);
+    right: var(--spacing-sm);
+    max-width: none;
+  }
+}
+
